@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kolam Crypto</title>
-<meta name="description" content="Kolam Crypto, daftar airdrop terbaru: Testnet, Retro, Farming Point, dan Giveaway.">
+<meta name="description" content="Kolam Crypto, daftar airdrop terbaru: Giveaway, Testnet, Retro, dan Social Task.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -33,8 +33,17 @@
   .plog { width: 42px; height: 42px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; color: #fff; overflow: hidden; }
   .plog img { width: 100%; height: 100%; object-fit: cover; }
   .pname { font-weight: 800; font-size: 15.5px; }
-  .ptags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
-  .tag { background: #f4f6f5; border: 1px solid #e0eae3; color: #40534a; font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+  .tasktags { font-weight: 800; color: #0c5c34; font-size: 13.5px; }
+  .taskcell { cursor: pointer; }
+  .taskcell:hover .taskbox { background: #e2effa; }
+  .hint { font-size: 11.5px; color: #2563eb; margin-top: 4px; font-weight: 700; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(6,30,22,.55); z-index: 50; padding: 18px 12px; overflow-y: auto; }
+  .modal.open { display: block; }
+  .sheet { background: #fff; border-radius: 20px; max-width: 640px; margin: 24px auto; padding: 22px; }
+  .sheet h2 { font-size: 21px; font-weight: 800; margin: 10px 0 4px; }
+  .sheet .steps { white-space: pre-wrap; word-break: break-word; font-size: 14.5px; line-height: 1.65; color: #24382f; background: #f6faf7; border: 1px solid #e0eae3; border-radius: 14px; padding: 16px; margin-top: 14px; }
+  .sheet .close { float: right; border: 1px solid #cfdfd5; background: #fff; border-radius: 999px; padding: 8px 14px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .sheet .open { margin-top: 16px; }
   .status { font-weight: 800; font-size: 14px; color: #14663c; white-space: nowrap; }
   .date { font-size: 12px; color: #7a8a81; margin-top: 2px; white-space: nowrap; }
   .taskbox { background: #eef6fb; border-radius: 12px; padding: 9px 12px; font-size: 13px; line-height: 1.5; min-width: 200px; max-width: 340px; }
@@ -51,7 +60,7 @@
 <header>
   <img class="logo" src="logo-full.png" alt="Logo Kolam Crypto">
   <h1>Kolam Crypto</h1>
-  <p>Daftar airdrop terbaru: Testnet, Retro, Farming Point, dan Giveaway.</p>
+  <p>Daftar airdrop terbaru: Giveaway, Testnet, Retro, dan Social Task.</p>
   <div class="links">
     <a href="https://t.me/kolam_crypto" target="_blank" rel="noopener">Gabung Telegram Kolam Crypto</a>
     <a class="x" href="https://x.com/zinlee_bnb" target="_blank" rel="noopener">X @zinlee_bnb</a>
@@ -66,11 +75,11 @@
     <button class="chip" data-status="Selesai">Selesai</button>
   </div>
   <div class="chips" id="tagChips">
-    <button class="chip active" data-tag="">Semua Tag</button>
+    <button class="chip active" data-tag="">Semua Jenis Task</button>
+    <button class="chip" data-tag="Giveaway">#Giveaway</button>
     <button class="chip" data-tag="Testnet">#Testnet</button>
     <button class="chip" data-tag="Retro">#Retro</button>
-    <button class="chip" data-tag="Farming Point">#Farming Point</button>
-    <button class="chip" data-tag="Giveaway">#Giveaway</button>
+    <button class="chip" data-tag="Social Task">#Social Task</button>
   </div>
   <p class="count" id="count"></p>
   <div class="tablewrap">
@@ -81,12 +90,22 @@
   </div>
   <p class="empty" id="empty">Tidak ada airdrop yang cocok dengan pencarian dan saringan ini.</p>
 </main>
+<div class="modal" id="modal">
+  <div class="sheet">
+    <button class="close" id="closeBtn">Tutup ✕</button>
+    <div id="sheetLogo"></div>
+    <h2 id="sheetTitle"></h2>
+    <div id="sheetMeta"></div>
+    <div class="steps" id="sheetSteps"></div>
+    <a class="open" id="sheetLink" href="#" target="_blank" rel="noopener">Buka tautan garapan ↗</a>
+  </div>
+</div>
 <footer>Kolam Crypto, diperbarui 6 Desember 2026. Selalu cek ulang informasi di tautan garapan resminya.</footer>
 <script>
 const POSTS = [
   {"title":"LUMORA","body":"Lumora Waitlist\n\nCompleted task\nSubmit evm adress\nDone","linkUrl":"https://www.trylumora.space/?ref=zinlee_bnb","status":"Berlangsung","tags":["Giveaway"],"date":"6 Desember 2026","cost":"","time":"","taskType":""},
   {"title":"Free VPS 3 Bulan","body":"FREE VPS","linkUrl":"https://prized.dev","status":"Berlangsung","tags":["Giveaway"],"date":"6 Desember 2026","cost":"","time":"","taskType":""},
-  {"title":"DOW Protocol","body":"🚀 AIRDROP DOW PROTOCOL — FARMING XP\n\nDow Protocol lagi jalan program poin (XP). Garapnya gampang, modal dompet BNB Chain + HP doang.\n\n💰 Cara dapetin XP:\n• Check-in harian: Day 1 = 10 XP, naik terus sampai Day 7 = 70 XP\n• Kuis proyek: 50 XP per kuis, maks 2 kuis per hari (Venus, Ethena, Lista DAO, PancakeSwap, dll)\n• Connect X: +50 XP\n• Share postingan ke X: +50 XP\n• Connect Telegram: +50 XP\n• Undang teman: +50 XP, plus dapet 10% dari XP teman kamu\n\nStep by step, buka tautan garapan.\nLogin pakai WalletConnect, scan QR pakai MetaMask atau OKX Wallet di HP, setujui Switch to BNB Smart Chain + Sign in.\n\n🎟 Kode referral gue: A2P3C","linkUrl":"https://app.dowprotocol.com/points?invite_code=A2P3C","status":"Berlangsung","tags":["Farming Point"],"date":"6 Desember 2026","cost":"","time":"","taskType":""},
+  {"title":"DOW Protocol","body":"🚀 AIRDROP DOW PROTOCOL — FARMING XP\n\nDow Protocol lagi jalan program poin (XP). Garapnya gampang, modal dompet BNB Chain + HP doang.\n\n💰 Cara dapetin XP:\n• Check-in harian: Day 1 = 10 XP, naik terus sampai Day 7 = 70 XP\n• Kuis proyek: 50 XP per kuis, maks 2 kuis per hari (Venus, Ethena, Lista DAO, PancakeSwap, dll)\n• Connect X: +50 XP\n• Share postingan ke X: +50 XP\n• Connect Telegram: +50 XP\n• Undang teman: +50 XP, plus dapet 10% dari XP teman kamu\n\nStep by step, buka tautan garapan.\nLogin pakai WalletConnect, scan QR pakai MetaMask atau OKX Wallet di HP, setujui Switch to BNB Smart Chain + Sign in.\n\n🎟 Kode referral gue: A2P3C","linkUrl":"https://app.dowprotocol.com/points?invite_code=A2P3C","status":"Berlangsung","tags":["Social Task"],"date":"6 Desember 2026","cost":"","time":"","taskType":""},
   {"title":"QYRO Check Alokas","body":"Wallet active (Farcaster or Base)\n\nCheck Your Allocation: \n25% of $QYRO Supply","linkUrl":"http://qyrolabs.space/eligibility","status":"Berlangsung","tags":["Giveaway"],"date":"6 Desember 2026","cost":"","time":"","taskType":""},
   {"title":"GCSA Reward $2USDT","body":"- Join Grup\n- Join Channel\n- Follow X\n- Submit EVM\n- Done","linkUrl":"https://t.me/GCSA_COM_bot?start=r02985433634","status":"Berlangsung","tags":["Giveaway"],"date":"6 Desember 2026","cost":"","time":"","taskType":""}
 ];
@@ -105,18 +124,15 @@ function render(){
     const initial = esc(p.title.trim().charAt(0).toUpperCase() || "?");
     const logo = p.logoUrl ? '<span class="plog"><img src="' + esc(p.logoUrl) + '" alt=""></span>'
                            : '<span class="plog" style="background:' + colorFor(p.title) + '">' + initial + '</span>';
-    const tags = p.tags.map(t => '<span class="tag">#' + esc(t) + '</span>').join("");
-    let task;
-    if (p.cost || p.time || p.taskType) {
-      task = '<div class="taskbox">' +
-        ((p.cost || p.time) ? '<div class="meta">' + (p.cost ? 'Biaya: <b>' + esc(p.cost) + '</b> &nbsp;' : '') + (p.time ? 'Waktu: <b>' + esc(p.time) + '</b>' : '') + '</div>' : '') +
-        (p.taskType ? '<div>' + esc(p.taskType) + '</div>' : '') + '</div>';
-    } else {
-      task = '<span class="notask">Tidak ada tugas aktif</span><div class="note">' + esc(p.body.split("\n")[0]) + '</div>';
-    }
-    return '<tr><td><div class="namecell">' + logo + '<div><div class="pname">' + esc(p.title) + '</div><div class="ptags">' + tags + '</div></div></div></td>' +
+    const idx = POSTS.indexOf(p);
+    const tagText = p.tags.map(t => '#' + esc(t)).join(" ");
+    let task = '<div class="taskbox"><span class="tasktags">' + tagText + '</span>' +
+      ((p.cost || p.time) ? '<div class="meta">' + (p.cost ? 'Biaya: <b>' + esc(p.cost) + '</b> &nbsp;' : '') + (p.time ? 'Waktu: <b>' + esc(p.time) + '</b>' : '') + '</div>' : '') +
+      (p.taskType ? '<div>' + esc(p.taskType) + '</div>' : '') +
+      '<div class="hint">Klik buat lihat step garapnya ›</div></div>';
+    return '<tr><td><div class="namecell">' + logo + '<div><div class="pname">' + esc(p.title) + '</div></div></div></td>' +
       '<td><div class="status">' + esc(p.status) + '</div><div class="date">' + esc(p.date) + '</div></td>' +
-      '<td>' + task + '</td>' +
+      '<td class="taskcell" data-open="' + idx + '">' + task + '</td>' +
       '<td><a class="open" href="' + esc(p.linkUrl) + '" target="_blank" rel="noopener">Buka ↗</a></td></tr>';
   }).join("");
   empty.style.display = list.length ? "none" : "block";
@@ -132,6 +148,25 @@ function wire(id, attr, set){
 }
 wire("statusChips", "status", v => statusFilter = v);
 wire("tagChips", "tag", v => tagFilter = v);
+const modal = document.getElementById("modal");
+function openDetail(i){
+  const p = POSTS[i]; if(!p) return;
+  document.getElementById("sheetLogo").innerHTML =
+    '<span class="plog" style="background:' + colorFor(p.title) + ';width:52px;height:52px;font-size:21px">' + esc(p.title.trim().charAt(0).toUpperCase()) + '</span>';
+  document.getElementById("sheetTitle").textContent = p.title;
+  document.getElementById("sheetMeta").innerHTML =
+    '<span class="status">' + esc(p.status) + '</span> <span class="date">' + esc(p.date) + '</span>' +
+    '<div class="tasktags" style="margin-top:6px">' + p.tags.map(t => '#' + esc(t)).join(" ") + '</div>';
+  document.getElementById("sheetSteps").textContent = p.body;
+  document.getElementById("sheetLink").href = p.linkUrl;
+  modal.classList.add("open");
+}
+rows.addEventListener("click", e => {
+  const cell = e.target.closest("[data-open]"); if(!cell) return;
+  openDetail(Number(cell.dataset.open));
+});
+document.getElementById("closeBtn").addEventListener("click", () => modal.classList.remove("open"));
+modal.addEventListener("click", e => { if(e.target === modal) modal.classList.remove("open"); });
 render();
 </script>
 </body>
